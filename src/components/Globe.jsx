@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import fallbackMark from '../assets/nexora-mark.svg'
+import fallbackMark from '../assets/edvaron-mark.svg'
 import earthUrl from '../assets/earth-tex.webp'
 
-// The Nexora N, taken from the logo geometry: two meridian cuts and the lavender "bridge".
-const N_MASK_PATH = 'M-10.00 -10.00L210.00 -10.00L210.00 210.00L-10.00 210.00ZM70.43 -3.39L65.57 -4.61Q39.42 100.00 65.57 204.61L70.43 203.39Q44.58 100.00 70.43 -3.39ZM134.43 -4.61L129.57 -3.39Q155.42 100.00 129.57 203.39L134.43 204.61Q160.58 100.00 134.43 -4.61Z'
-const N_BRIDGE_PATH = 'M124.66 188.66L70.56 12.81C72.13 12.28 73.73 11.79 75.34 11.34L129.44 187.19C127.87 187.72 126.27 188.21 124.66 188.66Z'
-const maskUri = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><path fill='#000' d='${N_MASK_PATH}'/></svg>`)}")`
+// The Edvaron E over the turning globe: white stem and bars, coral middle bar.
+const E_WHITE = '#F6F2FF'
+const E_CORAL = '#FF7A59'
 
 const VERT = `#version 300 es
 void main() {
@@ -186,9 +185,12 @@ export default function Globe({ className = '' }) {
     <div ref={wrapRef} className={className}>
       <div className="relative aspect-square w-full">
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full transition-opacity duration-700"
-          style={{ opacity: ready ? 1 : 0, WebkitMaskImage: maskUri, maskImage: maskUri, WebkitMaskSize: '100% 100%', maskSize: '100% 100%' }} />
-        <svg aria-hidden="true" viewBox="0 0 200 200" className="pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-700" style={{ opacity: ready ? 1 : 0 }}>
-          <path d={N_BRIDGE_PATH} fill="#E2D8FF" fillOpacity="0.72" />
+          style={{ opacity: ready ? 1 : 0 }} />
+        <svg aria-hidden="true" viewBox="0 0 200 200" className="pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-700" style={{ opacity: ready ? 1 : 0, filter: 'drop-shadow(0 8px 22px rgba(14,7,32,0.45))' }}>
+          <rect x="64" y="42" width="24" height="116" fill={E_WHITE} />
+          <rect x="64" y="42" width="74" height="22" fill={E_WHITE} />
+          <rect x="64" y="136" width="74" height="22" fill={E_WHITE} />
+          <rect x="64" y="89" width="62" height="22" fill={E_CORAL} />
         </svg>
       </div>
     </div>

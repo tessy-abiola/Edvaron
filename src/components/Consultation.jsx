@@ -10,7 +10,7 @@ function CalendlyEmbed() {
       <div className="overflow-hidden rounded-xl bg-white">
         <iframe
           src={EMBED_URL}
-          title="Book a consultation with Nexora"
+          title="Book a consultation with Edvaron"
           width="100%"
           height="750"
           frameBorder="0"
@@ -37,12 +37,12 @@ export default function Consultation() {
     <section
       id="consultation"
       aria-labelledby="consult-title"
-      className="relative overflow-hidden bg-nx-night py-20 sm:py-28"
+      className="relative overflow-hidden bg-ed-night py-20 sm:py-28"
     >
       <Container className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
         <Reveal className="lg:col-span-5 lg:sticky lg:top-28">
-          <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.22em] text-nx-soft">
-            <span aria-hidden="true" className="h-px w-8 bg-nx-soft" />
+          <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.22em] text-ed-soft">
+            <span aria-hidden="true" className="h-px w-8 bg-ed-coral" />
             Book a Consultation
           </p>
 

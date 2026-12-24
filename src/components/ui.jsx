@@ -33,8 +33,8 @@ export function Reveal({ children, delay = 0, i = 0, className = '', as: Tag = '
 
 export function Eyebrow({ children, dark = false }) {
   return (
-    <p className={`mb-5 flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.22em] ${dark ? 'text-nx-soft' : 'text-nx-violet'}`}>
-      <span aria-hidden="true" className={`eb-line h-px w-8 ${dark ? 'bg-nx-soft' : 'bg-nx-violet'}`} />
+    <p className={`mb-5 flex items-center gap-3 font-display text-[12px] font-semibold uppercase tracking-[0.22em] ${dark ? 'text-ed-soft' : 'text-ed-violet'}`}>
+      <span aria-hidden="true" className={`eb-line h-px w-8 bg-ed-coral`} />
       {children}
     </p>
   )
@@ -63,18 +63,18 @@ export function Words({ as: Tag = 'span', hero = false, className = '', children
 
 export function H2({ children, dark = false, className = '', id }) {
   return (
-    <Words as="h2" id={id} className={`font-display text-[1.85rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-[2.6rem] ${dark ? 'text-white' : 'text-nx-charcoal'} ${className}`}>
+    <Words as="h2" id={id} className={`font-display text-[1.85rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-[2.6rem] ${dark ? 'text-white' : 'text-ed-charcoal'} ${className}`}>
       {children}
     </Words>
   )
 }
 
 const VARIANTS = {
-  primary: 'bg-nx-violet text-white hover:bg-nx-violet-hover hover:shadow-[0_12px_24px_-14px_rgba(59,21,135,0.95)] border-transparent',
+  primary: 'bg-ed-violet text-white hover:bg-ed-violet-hover hover:shadow-[0_12px_24px_-14px_rgba(59,21,135,0.95)] border-transparent',
   outlineDark: 'bg-transparent text-white border-white/30 hover:border-white hover:bg-white/5',
-  dark: 'bg-nx-night text-white hover:bg-nx-deep hover:shadow-[0_12px_24px_-14px_rgba(14,7,32,0.9)] border-transparent',
-  light: 'bg-white text-nx-royal hover:bg-nx-lav border-transparent',
-  outlineLight: 'bg-transparent text-nx-charcoal border-nx-charcoal/25 hover:border-nx-violet hover:text-nx-violet',
+  dark: 'bg-ed-night text-white hover:bg-ed-deep hover:shadow-[0_12px_24px_-14px_rgba(14,7,32,0.9)] border-transparent',
+  light: 'bg-white text-ed-royal hover:bg-ed-lav border-transparent',
+  outlineLight: 'bg-transparent text-ed-charcoal border-ed-charcoal/25 hover:border-ed-violet hover:text-ed-violet',
 }
 
 export function Button({ href, variant = 'primary', external = false, arrow = true, className = '', children, ...rest }) {

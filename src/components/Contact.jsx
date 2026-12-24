@@ -24,8 +24,8 @@ function validate(v) {
 function Field({ id, label, optional, error, children }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 flex items-baseline justify-between text-sm font-semibold text-nx-charcoal">
-        {label}{optional && <span className="text-xs font-normal text-nx-muted">Optional</span>}
+      <label htmlFor={id} className="mb-2 flex items-baseline justify-between text-sm font-semibold text-ed-charcoal">
+        {label}{optional && <span className="text-xs font-normal text-ed-muted">Optional</span>}
       </label>
       {children}
       {error && <p id={`${id}-err`} className="mt-1.5 text-sm text-red-700">{error}</p>}
@@ -33,7 +33,7 @@ function Field({ id, label, optional, error, children }) {
   )
 }
 
-const input = 'block w-full rounded-md transition-[border-color,box-shadow] border border-nx-line bg-white px-4 py-3 text-[15px] text-nx-charcoal placeholder:text-nx-muted/60 focus:border-nx-violet focus:outline-none focus:ring-2 focus:ring-nx-violet/25 aria-[invalid=true]:border-red-600'
+const input = 'block w-full rounded-md transition-[border-color,box-shadow] border border-ed-line bg-white px-4 py-3 text-[15px] text-ed-charcoal placeholder:text-ed-muted/60 focus:border-ed-violet focus:outline-none focus:ring-2 focus:ring-ed-violet/25 aria-[invalid=true]:border-red-600'
 
 export default function Contact() {
   const [v, setV] = useState(EMPTY)
@@ -64,26 +64,26 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-nx-mist py-20 sm:py-28">
+    <section id="contact" aria-labelledby="contact-title" className="bg-ed-mist py-20 sm:py-28">
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-14">
         <Reveal className="lg:col-span-5">
           <Eyebrow>Contact</Eyebrow>
           <H2 id="contact-title">Let's Start a Conversation.</H2>
-          <p className="mt-6 text-[17px] leading-relaxed text-nx-muted">
-            Have a project or product idea in mind, or need help identifying the right digital solution? Get in touch with Nexora.
+          <p className="mt-6 text-[17px] leading-relaxed text-ed-muted">
+            Have a project or product idea in mind, or need help identifying the right digital solution? Get in touch with Edvaron.
           </p>
-          <ul className="mt-10 divide-y divide-nx-line border-y border-nx-line">
+          <ul className="mt-10 divide-y divide-ed-line border-y border-ed-line">
             {ROWS.map(({ icon: Icon, label, value, href, external }) => (
               <li key={label}>
                 <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="group flex items-center gap-5 py-5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white text-nx-deep ring-1 ring-nx-line transition-colors group-hover:bg-nx-violet group-hover:text-white group-hover:ring-nx-violet">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white text-ed-deep ring-1 ring-ed-line transition-colors group-hover:bg-ed-coral group-hover:text-ed-night group-hover:ring-ed-coral">
                     <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-nx-muted">{label}</span>
-                    <span className="block break-words font-display text-[1.02rem] font-semibold text-nx-charcoal">{value}</span>
+                    <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-ed-muted">{label}</span>
+                    <span className="block break-words font-display text-[1.02rem] font-semibold text-ed-charcoal">{value}</span>
                   </span>
-                  <ArrowRight size={18} aria-hidden="true" className="shrink-0 text-nx-violet transition-transform group-hover:translate-x-1" />
+                  <ArrowRight size={18} aria-hidden="true" className="shrink-0 text-ed-coral-hover transition-transform group-hover:translate-x-1" />
                   {external && <span className="sr-only">(opens in a new tab)</span>}
                 </a>
               </li>
@@ -92,9 +92,9 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={100} className="lg:col-span-7">
-          <form onSubmit={submit} noValidate aria-labelledby="form-title" className="rounded-xl border border-nx-line bg-white p-6 sm:p-9">
+          <form onSubmit={submit} noValidate aria-labelledby="form-title" className="rounded-xl border border-ed-line bg-white p-6 sm:p-9">
             <h3 id="form-title" className="font-display text-xl font-semibold">Send us a message</h3>
-            <p className="mt-1.5 text-sm text-nx-muted">Tell us about your project and we'll get back to you.</p>
+            <p className="mt-1.5 text-sm text-ed-muted">Tell us about your project and we'll get back to you.</p>
 
             {/* honeypot */}
             <p className="sr-only" aria-hidden="true"><label>Leave this field empty<input name="bot-field" tabIndex={-1} autoComplete="off" value={v['bot-field']} onChange={set('bot-field')} /></label></p>
@@ -124,7 +124,7 @@ export default function Contact() {
             </div>
 
             <button type="submit" disabled={status === 'sending'}
-              className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-md bg-nx-violet px-7 py-3 font-display text-[13px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-nx-violet-hover disabled:opacity-70 sm:w-auto">
+              className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-md bg-ed-violet px-7 py-3 font-display text-[13px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-ed-violet-hover disabled:opacity-70 sm:w-auto">
               {status === 'sending' ? <><Loader2 size={16} className="animate-spin" aria-hidden="true" /> Sending…</> : <>Send message <ArrowRight size={16} aria-hidden="true" /></>}
             </button>
 

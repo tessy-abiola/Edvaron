@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite'
 const siteUrl = (process.env.URL || '').replace(/\/$/, '')
 
 const siteUrlPlugin = () => ({
-  name: 'nexora-site-url',
+  name: 'edvaron-site-url',
   transformIndexHtml: (html) =>
     html
       .replaceAll('__SITE_URL__', siteUrl)

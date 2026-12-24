@@ -1,19 +1,19 @@
-import logo from '../assets/nexora-logo.svg'
+import logo from '../assets/edvaron-logo.svg'
 import { CALENDLY_URL, EMAIL, FOOTER_SERVICES, NAV, TAGLINE, WHATSAPP_DISPLAY, WHATSAPP_URL } from '../content'
 import { Container } from './ui'
 
 const link = 'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_1px] bg-[position:0_100%] bg-no-repeat pb-0.5 text-white/70 transition-[background-size,color] duration-300 hover:bg-[length:100%_1px] hover:text-white'
-const head = 'mb-5 font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-nx-soft'
+const head = 'mb-5 font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-ed-soft'
 
 export default function Footer() {
   return (
-    <footer className="bg-nx-night text-sm text-white">
+    <footer className="bg-ed-night text-sm text-white">
       <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
-          <img src={logo} alt="Nexora" width="861" height="228" loading="lazy" className="h-10 w-auto" />
+          <img src={logo} alt="Edvaron" width="933" height="228" loading="lazy" className="h-10 w-auto" />
           <p className="mt-6 max-w-[290px] leading-relaxed text-white/70">{TAGLINE}</p>
           <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 border-b border-nx-soft pb-1 font-display text-[13px] font-semibold uppercase tracking-[0.08em] text-white hover:text-nx-soft">
+            className="mt-6 inline-flex items-center gap-2 border-b border-ed-coral pb-1 font-display text-[13px] font-semibold uppercase tracking-[0.08em] text-white hover:text-ed-coral">
             Book a Consultation<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
@@ -34,7 +34,7 @@ export default function Footer() {
         </div>
       </Container>
       <div className="border-t border-white/10">
-        <Container className="py-6 text-xs text-white/50">© {new Date().getFullYear()} Nexora. All rights reserved.</Container>
+        <Container className="py-6 text-xs text-white/50">© {new Date().getFullYear()} Edvaron. All rights reserved.</Container>
       </div>
     </footer>
   )

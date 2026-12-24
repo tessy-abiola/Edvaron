@@ -1,5 +1,5 @@
-export const CALENDLY_URL = 'https://calendly.com/nexora-bridge-tech/30min'
-export const EMAIL = 'nexora.bridge.tech@gmail.com'
+export const CALENDLY_URL = 'https://calendly.com/edvaron/30min'
+export const EMAIL = 'edvaron.digital@gmail.com'
 export const WHATSAPP_DISPLAY = '+234 9117366637'
 export const WHATSAPP_URL = 'https://wa.me/2349117366637'
 export const TAGLINE = 'We bridge the gap between Business and technology.'
