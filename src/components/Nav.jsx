@@ -80,7 +80,7 @@ export default function Nav() {
         : 'inset-x-0 top-0 rounded-none border border-transparent border-b-white/10 bg-ed-night backdrop-blur-0'} ${glass ? 'h-14 sm:h-[60px]' : 'h-[72px]'}`}>
       <Container className="flex h-full items-center justify-between">
         <a href="#top" onClick={go('top')} aria-label="Edvaron, home" className="shrink-0 transition-opacity duration-200 hover:opacity-85 active:opacity-70">
-          <img src={logo} alt="Edvaron" width="933" height="228" className="h-9 w-auto sm:h-10" />
+          <img src={logo} alt="Edvaron" width="819" height="250" className="h-9 w-auto sm:h-10" />
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">

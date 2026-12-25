@@ -3,7 +3,7 @@ import fallbackMark from '../assets/edvaron-mark.svg'
 import earthUrl from '../assets/earth-tex.webp'
 
 // The Edvaron E over the turning globe: white stem and bars, coral middle bar.
-const E_WHITE = '#F6F2FF'
+const E_WHITE = '#FFFFFF'
 const E_CORAL = '#FF7A59'
 
 const VERT = `#version 300 es
@@ -58,12 +58,12 @@ void main() {
   float ndl = dot(n, L);
   float lit = smoothstep(-0.30, 0.80, ndl);
 
-  vec3 oceanDark = vec3(0.100, 0.050, 0.300);
-  vec3 oceanLit  = vec3(0.150, 0.075, 0.440);
-  vec3 shallowC  = vec3(0.290, 0.165, 0.680);
-  vec3 landLow   = vec3(0.330, 0.170, 0.760);
-  vec3 landHigh  = vec3(0.600, 0.470, 0.960);
-  vec3 polarC    = vec3(0.880, 0.850, 1.000);
+  vec3 oceanDark = vec3(0.020, 0.045, 0.160);
+  vec3 oceanLit  = vec3(0.035, 0.075, 0.260);
+  vec3 shallowC  = vec3(0.080, 0.160, 0.420);
+  vec3 landLow   = vec3(0.078, 0.157, 0.420);
+  vec3 landHigh  = vec3(0.300, 0.440, 0.850);
+  vec3 polarC    = vec3(0.880, 0.920, 1.000);
 
   vec3 ocean = mix(oceanDark, oceanLit, lit);
   ocean = mix(ocean, shallowC * (0.45 + 0.55 * lit), smoothstep(0.05, 0.9, shelf) * 0.75);
@@ -79,7 +79,7 @@ void main() {
 
   // atmosphere: thin, inside the limb only
   float fres = pow(1.0 - n.z, 2.6);
-  col += vec3(0.50, 0.38, 0.95) * fres * 0.42 * (0.35 + 0.65 * lit);
+  col += vec3(0.25, 0.42, 0.95) * fres * 0.42 * (0.35 + 0.65 * lit);
 
   // faint graticule, echoing the logo's meridians
   float lonD = degrees(lon), latD = degrees(lat);
@@ -87,7 +87,7 @@ void main() {
   float gy = abs(fract(latD / 30.0 + 0.5) - 0.5) * 30.0;
   float wx = min(fwidth(lonD), 1.2) * 0.9, wy = fwidth(latD) * 0.9;
   float grid = max(1.0 - smoothstep(0.0, wx, gx), 1.0 - smoothstep(0.0, wy, gy));
-  col = mix(col, vec3(0.78, 0.70, 1.0), grid * 0.075 * (0.4 + 0.6 * lit));
+  col = mix(col, vec3(0.65, 0.75, 1.0), grid * 0.075 * (0.4 + 0.6 * lit));
 
   o = vec4(col * edge, edge);
 }`

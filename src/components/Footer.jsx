@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className="bg-ed-night text-sm text-white">
       <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
-          <img src={logo} alt="Edvaron" width="933" height="228" loading="lazy" className="h-10 w-auto" />
+          <img src={logo} alt="Edvaron" width="819" height="250" loading="lazy" className="h-10 w-auto" />
           <p className="mt-6 max-w-[290px] leading-relaxed text-white/70">{TAGLINE}</p>
           <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer"
             className="mt-6 inline-flex items-center gap-2 border-b border-ed-coral pb-1 font-display text-[13px] font-semibold uppercase tracking-[0.08em] text-white hover:text-ed-coral">
