@@ -1,4 +1,4 @@
-import Globe from './Globe'
+import logoMark from '../assets/edvaron-mark.svg'
 import { TAGLINE } from '../content'
 import { BookButton, Button, Container, Words } from './ui'
 import { scrollToId } from '../smooth'
@@ -12,7 +12,7 @@ export default function Hero() {
     <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-ed-night">
       {/* Brand mark: flat, anchored to the right edge and cropped by it */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full lg:w-[54%]">
-        <Globe className="hero-mark absolute right-[-30%] top-[70%] w-[98vw] max-w-none opacity-[0.15] sm:right-[-12%] sm:top-[66%] sm:w-[470px] sm:opacity-[0.2] lg:right-[-4%] lg:top-1/2 lg:w-[min(42vw,640px)] lg:opacity-100" />
+        <img src={logoMark} alt="" width="640" height="640" className="hero-mark absolute right-[-30%] top-[70%] w-[98vw] max-w-none opacity-[0.15] sm:right-[-12%] sm:top-[66%] sm:w-[470px] sm:opacity-[0.2] lg:right-[-4%] lg:top-1/2 lg:w-[min(42vw,640px)] lg:opacity-100" />
       </div>
 
       <Container className="flex min-h-[calc(100svh-72px)] max-h-[860px] items-center py-16 sm:py-24">
