@@ -1,22 +1,50 @@
 
+import { useEffect, useRef, useState } from 'react'
 import { CALENDLY_URL } from '../content'
 import { BookButton, Container, H2, Reveal } from './ui'
 
-const EMBED_URL = `${CALENDLY_URL}?embed_domain=${window.location.hostname}&embed_type=Inline`
+const EMBED_URL = `${CALENDLY_URL}?embed_domain=${window.location.hostname}&embed_type=Inline&hide_gdpr_banner=1&primary_color=14286b`
 
 function CalendlyEmbed() {
+  // Start loading the calendar well before it scrolls into view, so it is
+  // ready by the time a visitor reaches it, without slowing the first paint.
+  const box = useRef(null)
+  const [load, setLoad] = useState(false)
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    const el = box.current
+    if (!el || load) return
+    const io = new IntersectionObserver(
+      (entries) => { if (entries.some((e) => e.isIntersecting)) { setLoad(true); io.disconnect() } },
+      { rootMargin: '1200px 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [load])
   return (
-    <div>
-      <div className="overflow-hidden rounded-xl bg-white">
-        <iframe
-          src={EMBED_URL}
-          title="Book a consultation with Edvaron"
-          width="100%"
-          height="750"
-          frameBorder="0"
-          loading="lazy"
-          className="min-h-[700px] w-full"
-        />
+    <div ref={box}>
+      <div className="relative overflow-hidden rounded-xl bg-white">
+        {!ready && (
+          <div aria-hidden="true" className="absolute inset-0 grid min-h-[700px] place-items-center bg-ed-mist">
+            <div className="text-center">
+              <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-[3px] border-ed-line border-t-ed-deep" />
+              <p className="font-display text-sm font-semibold text-ed-deep">Loading calendar…</p>
+            </div>
+          </div>
+        )}
+        {load && (
+          <iframe
+            src={EMBED_URL}
+            title="Book a consultation with Edvaron"
+            width="100%"
+            height="750"
+            frameBorder="0"
+            loading="eager"
+            onLoad={() => setReady(true)}
+            className="relative min-h-[700px] w-full"
+          />
+        )}
+        {!load && <div className="min-h-[700px] w-full" />}
       </div>
 
       <div className="mt-4 flex flex-col items-stretch gap-3 rounded-xl border border-white/15 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
