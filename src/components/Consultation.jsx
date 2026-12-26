@@ -12,14 +12,16 @@ function CalendlyEmbed() {
   const [load, setLoad] = useState(false)
   const [ready, setReady] = useState(false)
   useEffect(() => {
-    const el = box.current
-    if (!el || load) return
-    const io = new IntersectionObserver(
-      (entries) => { if (entries.some((e) => e.isIntersecting)) { setLoad(true); io.disconnect() } },
-      { rootMargin: '1200px 0px' },
-    )
-    io.observe(el)
-    return () => io.disconnect()
+    if (load) return
+    // Load in the background shortly after the homepage paints, so the
+    // calendar is already ready whenever a visitor scrolls to it.
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(() => setLoad(true), { timeout: 1800 })
+      : setTimeout(() => setLoad(true), 1200)
+    return () => {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle)
+      clearTimeout(idle)
+    }
   }, [load])
   return (
     <div ref={box}>
